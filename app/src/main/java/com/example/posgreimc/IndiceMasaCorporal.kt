@@ -32,6 +32,12 @@ class IndiceMasaCorporal : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            val generoValido = genero.equals("Femenino", ignoreCase = true) || genero.equals("Masculino", ignoreCase = true)
+            if (!generoValido) {
+                Toast.makeText(this, "El género debe ser 'Femenino' o 'Masculino'", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val imc = peso / (altura * altura)
             binding.tvResultado.text = "IMC: %.2f".format(imc)
             binding.tvClasificacion.text = "Clasificación: ${clasificarIMC(imc)}"
@@ -59,7 +65,7 @@ class IndiceMasaCorporal : AppCompatActivity() {
         val body = RequestBody.create(mediaType, json)
 
         val request = Request.Builder()
-            .url("http://10.0.2.2:3000/imc")
+            .url("https://posgreimcnube.onrender.com/imc")
             .post(body)
             .build()
 
